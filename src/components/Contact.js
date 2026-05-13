@@ -18,9 +18,10 @@ const Contact = () => {
       observer.observe(sectionRef.current);
     }
 
+    const node = sectionRef.current;
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
+      if (node) {
+        observer.unobserve(node);
       }
     };
   }, []);

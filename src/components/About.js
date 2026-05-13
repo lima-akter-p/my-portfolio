@@ -18,9 +18,10 @@ const About = () => {
       observer.observe(sectionRef.current);
     }
 
+    const node = sectionRef.current;
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
+      if (node) {
+        observer.unobserve(node);
       }
     };
   }, []);
@@ -79,7 +80,7 @@ const About = () => {
             {/* Stats */}
             <div className="grid grid-cols-2 gap-4 mt-8">
               <div className="card-dark p-4 rounded-xl text-center">
-                <div className="text-2xl font-bold text-primary-400">6 Month+</div>
+                <div className="text-2xl font-bold text-primary-400">1 Year+</div>
                 <div className="text-dark-300 text-sm"> Experience</div>
               </div>
               <div className="card-dark p-4 rounded-xl text-center">

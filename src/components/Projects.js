@@ -18,9 +18,10 @@ const Projects = () => {
       observer.observe(sectionRef.current);
     }
 
+    const node = sectionRef.current;
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
+      if (node) {
+        observer.unobserve(node);
       }
     };
   }, []);
@@ -31,17 +32,31 @@ const Projects = () => {
       icon: 'fas fa-home',
       description: 'A real estate listing platform where property owners can post their available rental or sale listings. Users can browse, filter, and search properties by location, price, or type.',
       liveLink: 'https://smart-home1-web-ed452.web.app',
+      githubLink: null,
       technologies: ['React', 'JavaScript', 'Tailwind CSS', 'MongoDB', 'Node.js'],
-      gradient: 'from-primary-600 to-primary-400'
+      gradient: 'from-primary-600 to-primary-400',
+      image: '/homenest.png',
     },
     {
       title: 'ContestHub',
       icon: 'fas fa-trophy',
       description: 'An online competition platform where creators can create contests and users can participate to win prizes. Features role-based access with admin, user, and creator roles.',
       liveLink: 'https://contest-hub-client-f1f2b.web.app',
+      githubLink: null,
       technologies: ['React', 'JavaScript', 'CSS', 'MongoDB', 'Node.js'],
-      gradient: 'from-primary-500 to-primary-700'
-    }
+      gradient: 'from-primary-500 to-primary-700',
+      image: '/contesthub.png',
+    },
+    {
+      title: 'Dash-Chat',
+      icon: 'fas fa-comments',
+      description: 'DashChat is designed for fast and private communication with modern UX patterns. It supports direct messaging, friend system workflows, notification feeds, and Stream-powered calling from the dashboard.',
+      liveLink: 'https://dash-chat-frontend.onrender.com',
+      githubLink: 'https://github.com/somrat350/Dash-Chat',
+      technologies: ['React', 'JavaScript', 'Mongoose', 'Zustand', 'Tailwind CSS', 'GetStream IO'],
+      gradient: 'from-green-600 to-green-400',
+      image: '/dashchat.png',
+    },
   ];
 
   return (
@@ -61,14 +76,33 @@ const Projects = () => {
               style={{ animationDelay: `${index * 0.2}s` }}
             >
               {/* Project Image/Icon */}
-              <div className={`h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center text-white text-4xl relative overflow-hidden`}>
-                <div className="absolute inset-0 bg-black/20"></div>
-                <i className={`${project.icon} relative z-10 group-hover:scale-110 transition-transform duration-300`}></i>
-                
-                {/* Floating particles */}
-                <div className="absolute top-4 right-4 w-2 h-2 bg-white/30 rounded-full animate-bounce"></div>
-                <div className="absolute bottom-6 left-6 w-3 h-3 bg-white/20 rounded-full animate-bounce" style={{animationDelay: '0.5s'}}></div>
-              </div>
+              {project.image ? (
+                <div className="h-48 relative overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      e.target.nextSibling.style.display = 'flex';
+                    }}
+                  />
+                  <div
+                    className={`h-48 bg-gradient-to-br ${project.gradient} items-center justify-center text-white text-4xl absolute inset-0 hidden`}
+                  >
+                    <div className="absolute inset-0 bg-black/20"></div>
+                    <i className={`${project.icon} relative z-10`}></i>
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                </div>
+              ) : (
+                <div className={`h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center text-white text-4xl relative overflow-hidden`}>
+                  <div className="absolute inset-0 bg-black/20"></div>
+                  <i className={`${project.icon} relative z-10 group-hover:scale-110 transition-transform duration-300`}></i>
+                  <div className="absolute top-4 right-4 w-2 h-2 bg-white/30 rounded-full animate-bounce"></div>
+                  <div className="absolute bottom-6 left-6 w-3 h-3 bg-white/20 rounded-full animate-bounce" style={{animationDelay: '0.5s'}}></div>
+                </div>
+              )}
               
               {/* Project Content */}
               <div className="p-6">
@@ -102,10 +136,22 @@ const Projects = () => {
                     <i className="fas fa-external-link-alt group-hover:rotate-12 transition-transform duration-300"></i>
                     Live Demo
                   </a>
-                  <button className="bg-dark-700/50 hover:bg-dark-600/50 text-dark-300 hover:text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 inline-flex items-center gap-2 border border-dark-600/50 hover:border-primary-500/30">
-                    <i className="fab fa-github"></i>
-                    Code
-                  </button>
+                  {project.githubLink ? (
+                    <a
+                      href={project.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-dark-700/50 hover:bg-dark-600/50 text-dark-300 hover:text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 inline-flex items-center gap-2 border border-dark-600/50 hover:border-primary-500/30"
+                    >
+                      <i className="fab fa-github"></i>
+                      Code
+                    </a>
+                  ) : (
+                    <button className="bg-dark-700/50 hover:bg-dark-600/50 text-dark-300 hover:text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 inline-flex items-center gap-2 border border-dark-600/50 hover:border-primary-500/30">
+                      <i className="fab fa-github"></i>
+                      Code
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
